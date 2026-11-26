@@ -1,0 +1,129 @@
+/* ============================================================
+   Sibylla Vision — コンテンツページ共有スタイル
+   SPAの styles.css とは独立（こちらは通常スクロールの読み物ページ用）。
+   デザイントークンは styles.css と統一。
+   ============================================================ */
+:root{
+  --bg:#0a0c15; --bg2:#10131f;
+  --ink:#ece9e0; --muted:#8f93a6; --faint:#6b6f82;
+  --line:rgba(201,168,106,.16); --line2:rgba(160,168,200,.12);
+  --gold:#e3c88d; --gold-deep:#c9a86a; --brass:#a88a50;
+  --oxblood:#b07676; --panel:rgba(16,19,31,.78);
+  --serif:"Cormorant Garamond",serif; --mincho:"Shippori Mincho",serif;
+  --sans:"Zen Kaku Gothic New",system-ui,sans-serif;
+  --shadow:0 20px 60px rgba(0,0,0,.5);
+  --wrap:760px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--sans); color:var(--ink); line-height:1.95; letter-spacing:.012em;
+  background:
+    radial-gradient(1100px 620px at 78% -8%, #1a1d33 0%, rgba(16,19,31,0) 55%),
+    radial-gradient(900px 600px at 10% 108%, #171a2b 0%, rgba(10,12,21,0) 50%),
+    linear-gradient(180deg,#0b0d17,#0a0c15) fixed;
+  min-height:100dvh; display:flex; flex-direction:column;
+  text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;
+}
+.grain,.vignette{position:fixed;inset:0;z-index:0;pointer-events:none}
+.grain{opacity:.045;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.vignette{background:radial-gradient(130% 100% at 50% 32%, transparent 56%, rgba(0,0,0,.5) 100%)}
+
+a{color:var(--gold);text-decoration:none;transition:.2s}
+a:hover{color:#f3ecdc}
+
+/* ===== ヘッダー ===== */
+.site-header{position:relative;z-index:3;width:100%;max-width:var(--wrap);margin:0 auto;padding:22px 22px 6px}
+.brand{display:inline-flex;align-items:center;gap:14px}
+.brand .sigil{flex:0 0 42px;width:42px;height:42px;color:var(--gold);filter:drop-shadow(0 0 14px rgba(227,200,141,.22))}
+.brand .sigil svg{width:100%;height:100%}
+.brand .wm{font-family:var(--serif);font-weight:600;font-size:25px;line-height:.98;letter-spacing:.14em;color:var(--ink);text-transform:uppercase}
+.brand .wm span{color:var(--gold);font-style:italic;font-weight:500;margin-left:.42em}
+.hrule{max-width:var(--wrap);margin:12px auto 0;padding:0 22px;display:flex;align-items:center;gap:12px;opacity:.8}
+.hrule span{height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--line),transparent)}
+.hrule i{color:var(--gold-deep);font-size:11px;font-style:normal}
+
+/* ===== パンくず ===== */
+.crumbs{max-width:var(--wrap);margin:16px auto 0;padding:0 22px;font-size:12.5px;color:var(--faint);letter-spacing:.02em}
+.crumbs a{color:var(--muted)}
+.crumbs a:hover{color:var(--gold)}
+.crumbs .sep{margin:0 8px;opacity:.5}
+
+/* ===== 本文 ===== */
+.doc{position:relative;z-index:3;flex:1;width:100%;max-width:var(--wrap);margin:0 auto;padding:10px 22px 30px}
+.eyebrow{font-family:var(--serif);font-style:italic;font-size:16px;letter-spacing:.14em;color:var(--gold-deep);text-transform:uppercase;margin:26px 0 8px}
+h1{font-family:var(--mincho);font-weight:700;font-size:clamp(27px,5.4vw,36px);line-height:1.34;letter-spacing:.02em;color:var(--ink);margin-bottom:6px}
+.lead{font-size:16.5px;color:#d7d3c6;line-height:2;margin:14px 0 6px}
+.doc section{margin-top:30px}
+h2{font-family:var(--mincho);font-weight:600;font-size:21px;letter-spacing:.04em;color:var(--gold);margin-bottom:12px;
+  padding-bottom:9px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+h2::before{content:"✦";font-size:12px;color:var(--gold-deep);flex:0 0 auto}
+h3{font-family:var(--mincho);font-weight:600;font-size:16.5px;letter-spacing:.03em;color:#e9dcbe;margin:22px 0 8px}
+.doc p{font-size:15.5px;line-height:2;margin-bottom:14px;color:var(--ink)}
+.doc p.note{font-size:13.5px;color:var(--muted);line-height:1.85}
+.doc strong{color:var(--gold);font-weight:700}
+.doc em{color:var(--gold-deep);font-style:normal}
+
+/* リスト */
+.doc ul,.doc ol{margin:6px 0 18px;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.doc li{position:relative;padding:12px 15px 12px 40px;font-size:15px;line-height:1.85;
+  background:rgba(201,168,106,.055);border:1px solid var(--line2);border-radius:7px}
+.doc li::before{content:"✦";position:absolute;left:15px;top:12px;color:var(--gold-deep);font-size:11px}
+.doc ol{counter-reset:li}
+.doc ol li::before{counter-increment:li;content:counter(li);left:13px;top:12px;width:20px;height:20px;
+  border-radius:50%;background:rgba(201,168,106,.18);color:var(--gold);font-size:12px;font-weight:700;
+  display:grid;place-items:center;font-family:var(--serif)}
+.doc li strong{color:var(--gold)}
+
+/* 定義カード（占術の見出し語） */
+.deflist{display:grid;gap:10px;margin:8px 0 18px}
+.defcard{background:linear-gradient(135deg,rgba(26,29,47,.55),rgba(16,19,31,.5));
+  border:1px solid var(--line2);border-radius:8px;padding:14px 16px}
+.defcard .dt{font-family:var(--mincho);color:var(--gold);font-weight:600;font-size:15px;margin-bottom:4px;letter-spacing:.03em}
+.defcard .dd{font-size:14px;color:var(--muted);line-height:1.8}
+
+/* 引用／ハイライト */
+.callout{margin:18px 0;padding:16px 18px;border-radius:8px;line-height:1.9;font-size:15px;color:#efe7d4;
+  background:linear-gradient(135deg,rgba(201,168,106,.14),rgba(201,168,106,.05));
+  border:1px solid rgba(201,168,106,.34)}
+
+/* CTA */
+.cta-wrap{margin:34px 0 8px;text-align:center}
+.cta{display:inline-flex;align-items:center;gap:10px;font-family:var(--mincho);font-weight:600;font-size:16px;
+  letter-spacing:.06em;color:#17131f;padding:14px 30px;border-radius:3px;
+  background:linear-gradient(135deg,#eccf92,#c9a86a);box-shadow:0 14px 34px rgba(201,168,106,.26);transition:.22s}
+.cta:hover{transform:translateY(-1px);color:#17131f;box-shadow:0 18px 40px rgba(201,168,106,.34)}
+.cta .ar{font-family:var(--serif);font-style:italic}
+.cta-sub{margin-top:10px;font-size:12.5px;color:var(--faint)}
+
+/* FAQ（可視） */
+.faq-item{border:1px solid var(--line2);border-radius:8px;margin-bottom:10px;overflow:hidden;background:rgba(16,19,31,.5)}
+.faq-item summary{list-style:none;cursor:pointer;padding:14px 16px;font-family:var(--mincho);font-weight:600;
+  font-size:15px;color:#e9dcbe;display:flex;gap:11px;align-items:flex-start}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::before{content:"Q";flex:0 0 auto;font-family:var(--serif);color:var(--gold);font-size:15px;
+  width:21px;height:21px;border-radius:50%;background:rgba(201,168,106,.16);display:grid;place-items:center;margin-top:1px}
+.faq-item[open] summary{color:var(--gold)}
+.faq-item .ans{padding:2px 16px 16px 48px;font-size:14.5px;line-height:1.95;color:var(--ink)}
+
+/* ===== フッター（内部リンク集） ===== */
+.site-footer{position:relative;z-index:3;width:100%;margin-top:14px;border-top:1px solid var(--line);
+  background:rgba(8,10,18,.6)}
+.foot-inner{max-width:var(--wrap);margin:0 auto;padding:26px 22px 34px}
+.foot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px 24px;margin-bottom:22px}
+.foot-col h4{font-family:var(--serif);font-style:italic;font-size:14px;letter-spacing:.1em;color:var(--gold-deep);
+  text-transform:uppercase;margin-bottom:10px}
+.foot-col ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+.foot-col li{padding:0;border:0;background:none}
+.foot-col li::before{display:none}
+.foot-col a{font-size:13.5px;color:var(--muted)}
+.foot-col a:hover{color:var(--gold)}
+.foot-note{font-size:12px;color:var(--faint);line-height:1.8;border-top:1px solid var(--line2);padding-top:16px}
+.foot-note .cw{font-family:var(--serif);letter-spacing:.14em;color:var(--muted)}
+
+@media (max-width:520px){
+  .doc{padding-left:18px;padding-right:18px}
+  .site-header{padding-left:18px;padding-right:18px}
+  .crumbs{padding-left:18px;padding-right:18px}
+}
