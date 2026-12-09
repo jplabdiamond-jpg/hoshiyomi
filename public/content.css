@@ -127,3 +127,41 @@ h3{font-family:var(--mincho);font-weight:600;font-size:16.5px;letter-spacing:.03
   .site-header{padding-left:18px;padding-right:18px}
   .crumbs{padding-left:18px;padding-right:18px}
 }
+
+/* ============================================================
+   コラム（ブログ）— 一覧カードと記事メタ。content.css の既存トークンを流用
+   ============================================================ */
+.col-intro{font-size:15.5px;color:#d7d3c6;line-height:2;margin:14px 0 26px}
+.col-list{display:flex;flex-direction:column;gap:16px;margin:6px 0 10px}
+.col-card{display:block;position:relative;padding:20px 22px;border-radius:10px;text-decoration:none;
+  background:linear-gradient(135deg,rgba(26,29,47,.6),rgba(16,19,31,.55));
+  border:1px solid var(--line2);transition:.22s}
+.col-card:hover{border-color:rgba(201,168,106,.42);transform:translateY(-2px);box-shadow:var(--shadow)}
+.col-card .cc-date{font-family:var(--serif);font-style:italic;font-size:13px;letter-spacing:.08em;color:var(--gold-deep)}
+.col-card .cc-title{font-family:var(--mincho);font-weight:700;font-size:19px;line-height:1.5;color:#efe7d4;margin:6px 0 8px;letter-spacing:.02em}
+.col-card:hover .cc-title{color:var(--gold)}
+.col-card .cc-ex{font-size:14px;color:var(--muted);line-height:1.85}
+.col-card .cc-more{display:inline-block;margin-top:12px;font-size:13px;color:var(--gold);font-family:var(--mincho)}
+.col-card .cc-tag{display:inline-block;margin-bottom:9px;font-size:11.5px;letter-spacing:.06em;color:var(--gold-deep);
+  border:1px solid var(--line);border-radius:999px;padding:2px 11px}
+
+/* 記事ヘッダーの日付・タグ */
+.article-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0 2px;font-size:13px;color:var(--faint)}
+.article-meta .am-date{font-family:var(--serif);font-style:italic;letter-spacing:.06em;color:var(--gold-deep)}
+.article-meta .am-tag{border:1px solid var(--line);border-radius:999px;padding:2px 11px;color:var(--muted);letter-spacing:.05em}
+
+/* 記事末尾の関連リンク */
+.related{margin-top:30px;border-top:1px solid var(--line);padding-top:20px}
+.related h2{border:0;padding:0;margin-bottom:12px}
+.related ul{margin:0}
+
+/* ===== コラム記事画像（ヒーロー＋一覧サムネイル） ===== */
+.article-hero{margin:16px 0 4px;border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);line-height:0;background:#0d1020}
+.article-hero img{width:100%;height:auto;display:block;aspect-ratio:16/9;object-fit:cover;object-position:center 42%}
+/* 一覧カードを画像付きレイアウトに上書き */
+.col-card{padding:0;overflow:hidden}
+.col-card .cc-thumb{line-height:0;border-bottom:1px solid var(--line2);background:#0d1020}
+.col-card .cc-thumb img{width:100%;height:188px;object-fit:cover;object-position:center 42%;display:block;transition:transform .4s ease}
+.col-card:hover .cc-thumb img{transform:scale(1.03)}
+.col-card .cc-body{padding:18px 22px 20px}
+@media (max-width:520px){ .col-card .cc-thumb img{height:150px} }

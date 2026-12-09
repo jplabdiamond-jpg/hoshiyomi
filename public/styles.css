@@ -30,6 +30,8 @@ body{
 /* ヘッダー */
 .app-header{position:relative;z-index:3;max-width:760px;margin:0 auto;width:100%;padding:10px 22px 4px}
 .brand{display:flex;align-items:center;gap:15px}
+.app-nav-link{position:absolute;top:12px;right:22px;z-index:5;font-family:var(--serif);font-style:italic;font-size:15px;letter-spacing:.08em;color:var(--gold-deep);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 16px;background:rgba(201,168,106,.06);transition:.2s}
+.app-nav-link:hover{color:#f3ecdc;border-color:rgba(201,168,106,.42);background:rgba(201,168,106,.12)}
 .sigil{flex:0 0 50px;width:50px;height:50px;color:var(--gold);filter:drop-shadow(0 0 14px rgba(227,200,141,.22))}
 .sigil svg{width:100%;height:100%}
 .wordmark h1{font-family:var(--serif);font-weight:600;font-size:30px;line-height:.98;letter-spacing:.14em;color:var(--ink);text-transform:uppercase}
@@ -280,6 +282,7 @@ body{
   .wordmark h1{font-size:25px}.bubble{font-size:15.5px}.pillars{gap:5px}.pillar .kanshi{font-size:19px}
   .result .rbody,.r-p{font-size:16px}.li-txt{font-size:15.5px}.scroll-text{font-size:16px}
   .app-header{padding:9px 18px 3px}
+  .app-nav-link{top:10px;right:16px;font-size:13px;padding:4px 13px}
 }
 
 /* ===== タロット演出（シャッフル→配布→フリップ・ファンタジー） ===== */
