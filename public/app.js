@@ -98,8 +98,18 @@
   addEventListener('resize', initStars);
 
   // ---------- メッセージ描画 ----------
-  function scroll() { chat.scrollTop = chat.scrollHeight; }
-  // フッター（入力欄・クイックボタン）の高さが変わった後に確実に最下部へ寄せる
+  function scroll() {
+    // 長いコメント（ボット発言）が来たときは、末尾ではなく「コメントの先頭」が見えるよう上端へ寄せる。
+    // それ以外（ユーザー発言・タイピング表示・短いコメント・鑑定結果カード等）は従来どおり最下部へ。
+    const last = chat.lastElementChild;
+    if (last && last.classList && last.classList.contains('msg') && last.classList.contains('bot')
+        && !last.dataset.typing && last.offsetHeight > chat.clientHeight - 24) {
+      chat.scrollTop = Math.max(0, last.offsetTop - 12);
+    } else {
+      chat.scrollTop = chat.scrollHeight;
+    }
+  }
+  // フッター（入力欄・クイックボタン）の高さが変わった後に確実に寄せ直す
   function scrollSoon() { requestAnimationFrame(() => requestAnimationFrame(scroll)); }
   function bubble(role, html) {
     const m = document.createElement('div');
