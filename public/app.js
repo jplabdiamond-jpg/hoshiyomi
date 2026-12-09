@@ -99,12 +99,20 @@
 
   // ---------- メッセージ描画 ----------
   function scroll() {
-    // 長いコメント（ボット発言）が来たときは、末尾ではなく「コメントの先頭」が見えるよう上端へ寄せる。
-    // それ以外（ユーザー発言・タイピング表示・短いコメント・鑑定結果カード等）は従来どおり最下部へ。
+    // 鑑定結果カード等（.msg以外）・ユーザー発言・タイピング表示が末尾のときは従来どおり最下部へ。
     const last = chat.lastElementChild;
-    if (last && last.classList && last.classList.contains('msg') && last.classList.contains('bot')
-        && !last.dataset.typing && last.offsetHeight > chat.clientHeight - 24) {
-      chat.scrollTop = Math.max(0, last.offsetTop - 12);
+    if (!last || !last.classList || !last.classList.contains('msg')
+        || last.classList.contains('me') || last.dataset.typing) {
+      chat.scrollTop = chat.scrollHeight; return;
+    }
+    // 直近の「ボット発言の連なり」の先頭を求め、全体がビューより高ければ、その先頭（＝コメントの最初）を上端へ寄せる。
+    // 収まるときは最下部のまま（ボタン類を隠さない）。
+    let start = last;
+    for (let p = last.previousElementSibling;
+         p && p.classList && p.classList.contains('msg') && p.classList.contains('bot') && !p.dataset.typing;
+         p = p.previousElementSibling) { start = p; }
+    if (chat.scrollHeight - start.offsetTop > chat.clientHeight) {
+      chat.scrollTop = Math.max(0, start.offsetTop - 12);
     } else {
       chat.scrollTop = chat.scrollHeight;
     }
