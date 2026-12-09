@@ -1,0 +1,84 @@
+name: auto-publish-blog
+
+# 毎日 cron で在庫（posts.cjs 内の未公開記事）から最大2本を本番公開する。
+# これは GitHub Actions 自身（bot）が実行する定期処理。Claude は記事を書いて push するだけ。
+# 公開があった時だけ wrangler で本番(main)へデプロイし、状態を bot commit する。
+
+on:
+  schedule:
+    - cron: '0 0 * * *'   # 00:00 UTC = 09:00 JST 毎日
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'auto（通常）または force（在庫から今すぐ1本＝テスト）'
+        default: 'auto'
+        required: false
+
+concurrency:
+  group: auto-publish
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Publish due articles (stock -> published log)
+        env:
+          PUBLISH_MODE: '${{ github.event.inputs.mode }}'
+        run: |
+          node blog-src/publish.cjs
+          node blog-src/build.cjs
+          node blog-src/sitemap.cjs
+
+      - name: Read result
+        id: res
+        run: |
+          node -e "const fs=require('fs');const r=fs.existsSync('publish-result.json')?JSON.parse(fs.readFileSync('publish-result.json','utf8')):{};fs.appendFileSync(process.env.GITHUB_OUTPUT,'any='+(r.published?'yes':'no')+'\nslugs='+((r.slugs||[]).join(' '))+'\n')"
+          cat publish-result.json 2>/dev/null || true
+
+      - name: Deploy to Cloudflare Pages (production)
+        if: steps.res.outputs.any == 'yes'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 7969ecaa0a1b9bacae1861547c2ec3fe
+        run: npx wrangler@3 pages deploy public --project-name=hoshiyomi --branch=main --commit-dirty=true
+
+      - name: Commit state & built pages
+        if: steps.res.outputs.any == 'yes'
+        run: |
+          rm -f publish-result.json
+          git config user.name "sibylla-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A
+          git commit -m "auto-publish: [${{ steps.res.outputs.slugs }}]" || exit 0
+          git pull --rebase --autostash origin main || true
+          git push origin HEAD:main
+
+      - name: IndexNow ping
+        if: steps.res.outputs.any == 'yes'
+        env:
+          SLUGS: '${{ steps.res.outputs.slugs }}'
+        run: |
+          node -e '
+          const https=require("https");
+          const key="64697cb3f45fa761979d2ad2cbac638a4b154924ecb55dd00f2c02b9458b2122";
+          const host="sibylla-vision.com", base="https://"+host+"/";
+          const urls=[];
+          (process.env.SLUGS||"").trim().split(/\s+/).filter(Boolean).forEach(s=>urls.push(base+"blog/"+s+"/"));
+          if(urls.length) urls.push(base+"blog/");
+          if(!urls.length){console.log("IndexNow: none");process.exit(0);}
+          const body=JSON.stringify({host,key,keyLocation:base+key+".txt",urlList:urls});
+          const req=https.request("https://api.indexnow.org/indexnow",{method:"POST",headers:{"Content-Type":"application/json; charset=utf-8"}},r=>{console.log("IndexNow",r.statusCode,urls.length);r.resume();});
+          req.on("error",e=>console.log("IndexNow error",e.message)); req.write(body); req.end();
+          '

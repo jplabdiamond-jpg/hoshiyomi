@@ -117,7 +117,15 @@ function write(relPath, html) {
 }
 
 // ---- 記事定義 ----
-const POSTS = require('./posts.cjs');
+const ALLPOSTS = require('./posts.cjs');
+// 公開ログ：published.json に載っている記事だけを本番に出す（= 自動公開の在庫管理）。
+// 日付はログの値を正とする（posts.cjs 側の date は無視）。
+const PUBLISHED = JSON.parse(fs.readFileSync(path.join(__dirname, 'published.json'), 'utf8'));
+function jpDate(d) { const [y, m, dd] = d.split('-'); return `${y}年${parseInt(m, 10)}月${parseInt(dd, 10)}日`; }
+const POSTS = ALLPOSTS
+  .filter(p => PUBLISHED[p.path])
+  .map(p => ({ ...p, date: PUBLISHED[p.path], dateLabel: jpDate(PUBLISHED[p.path]) }))
+  .sort((a, b) => b.date.localeCompare(a.date) || a.path.localeCompare(b.path)); // 新しい順
 
 // ---- サムネイル/ヒーロー画像プール（ショート動画からの書き出しを使い回す） ----
 // 各占術プールから順に割り当て、記事リスト上で「連続して同じ画像」にならないようにする。
