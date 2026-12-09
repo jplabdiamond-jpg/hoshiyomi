@@ -154,3 +154,14 @@ h3{font-family:var(--mincho);font-weight:600;font-size:16.5px;letter-spacing:.03
 .related{margin-top:30px;border-top:1px solid var(--line);padding-top:20px}
 .related h2{border:0;padding:0;margin-bottom:12px}
 .related ul{margin:0}
+
+/* ===== コラム記事画像（ヒーロー＋一覧サムネイル） ===== */
+.article-hero{margin:16px 0 4px;border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);line-height:0;background:#0d1020}
+.article-hero img{width:100%;height:auto;display:block;aspect-ratio:1200/630;object-fit:cover}
+/* 一覧カードを画像付きレイアウトに上書き */
+.col-card{padding:0;overflow:hidden}
+.col-card .cc-thumb{line-height:0;border-bottom:1px solid var(--line2);background:#0d1020}
+.col-card .cc-thumb img{width:100%;height:188px;object-fit:cover;display:block;transition:transform .4s ease}
+.col-card:hover .cc-thumb img{transform:scale(1.03)}
+.col-card .cc-body{padding:18px 22px 20px}
+@media (max-width:520px){ .col-card .cc-thumb img{height:150px} }
