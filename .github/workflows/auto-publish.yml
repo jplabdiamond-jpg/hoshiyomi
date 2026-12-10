@@ -47,6 +47,12 @@ jobs:
           node -e "const fs=require('fs');const r=fs.existsSync('publish-result.json')?JSON.parse(fs.readFileSync('publish-result.json','utf8')):{};fs.appendFileSync(process.env.GITHUB_OUTPUT,'any='+(r.published?'yes':'no')+'\nslugs='+((r.slugs||[]).join(' '))+'\n')"
           cat publish-result.json 2>/dev/null || true
 
+      # Functions(_lib/*.js)が astronomy-engine を import しているため、
+      # wrangler の Functions バンドル前に依存を入れる（無いと Could not resolve で失敗する）。
+      - name: Install dependencies
+        if: steps.res.outputs.any == 'yes'
+        run: npm ci || npm install
+
       - name: Deploy to Cloudflare Pages (production)
         if: steps.res.outputs.any == 'yes'
         env:
