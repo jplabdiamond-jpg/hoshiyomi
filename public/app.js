@@ -204,6 +204,8 @@
 
   // ---------- 会話フロー ----------
   async function start() {
+    // 先頭の案内セクション（静的HTML）を飛ばしてチャットへ寄せる初回スクロールは、アニメーションなしで行う
+    chat.style.scrollBehavior = 'auto';
     try {
       const r = await fetch('/api/divinations'); DIVS = (await r.json()).divinations;
     } catch { DIVS = []; }
@@ -230,6 +232,14 @@
     await botSay('Sibylla Vision へようこそ。<br>星の配置・生まれ持った命式に、統計と風水を重ねて、これからの流れをお読みします。<br>まずは占いたいものをお選びください。', 300);
     if (canceled) await botSay('お支払いはキャンセルされました。いつでもまたどうぞ。', 300);
     showPicker();
+    setTimeout(() => { chat.style.scrollBehavior = ''; }, 600);
+    // 記事・ガイドからの導線（例: /?start=palm）：該当する占いをそのまま開始する
+    const startKey = params.get('start');
+    if (startKey && DIVS.some((d) => d.key === startKey)) {
+      history.replaceState({}, '', location.pathname);
+      chooseDivination(startKey);
+      return;
+    }
     checkReturning();
   }
 

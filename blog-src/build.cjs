@@ -159,6 +159,27 @@ function assignImage(a) {
 }
 const ITEMS = POSTS.map(assignImage);
 
+// 占術タグ → 占術ガイドページ（記事⇔ガイドの相互リンク用）
+const TAG_URANAI = {
+  '手相': { t: '手相占いとは（占術ガイド）', u: '/uranai/tesou/' },
+  '数秘術': { t: '数秘術とは（占術ガイド）', u: '/uranai/suhijutsu/' },
+  '西洋占星術': { t: '西洋占星術とは（占術ガイド）', u: '/uranai/seiyo-senseijutsu/' },
+  '四柱推命': { t: '四柱推命とは（占術ガイド）', u: '/uranai/shichu-suimei/' },
+  '姓名判断': { t: '姓名判断とは（占術ガイド）', u: '/uranai/seimei-handan/' },
+};
+// 関連リンクの整備：未公開記事へのリンクは出さない（404防止）／占術ガイドへの戻りリンクを保証する
+function relatedFor(a) {
+  const list = (a.related || []).filter(r => !/^\/blog\/[^/]+\/$/.test(r.u) || PUBLISHED[r.u]);
+  const g = TAG_URANAI[a.tag];
+  if (g && !list.some(r => r.u === g.u)) list.unshift(g);
+  return list;
+}
+function faqHtml(faq) {
+  if (!faq || !faq.length) return '';
+  return `<section id="faq">\n<h2>よくある質問</h2>\n${faq.map(f => `<details class="faq-item"><summary>${f.q}</summary><div class="ans">${f.a}</div></details>`).join('\n')}\n</section>`;
+}
+const stripTags = (s) => String(s).replace(/<[^>]+>/g, '');
+
 // ---- 記事ページ ----
 for (const a of ITEMS) {
   const url = ORIGIN + a.path;
@@ -167,27 +188,33 @@ for (const a of ITEMS) {
     '@graph': [
       {
         '@type': 'Article', '@id': url + '#article', headline: a.title, description: a.desc,
-        datePublished: a.date, dateModified: a.date, inLanguage: 'ja',
+        datePublished: a.date, dateModified: (a.modified && a.modified > a.date) ? a.modified : a.date, inLanguage: 'ja',
         author: { '@type': 'Organization', name: 'Sibylla Vision' },
         publisher: { '@type': 'Organization', name: 'Sibylla Vision', logo: { '@type': 'ImageObject', url: ORIGIN + '/og-image.png' } },
         image: ORIGIN + '/og-image.png', mainEntityOfPage: url,
         isPartOf: { '@id': ORIGIN + '/#website' }
       },
       breadcrumbLd(a.crumbs),
+      ...(a.faq && a.faq.length ? [{
+        '@type': 'FAQPage', '@id': url + '#faq',
+        mainEntity: a.faq.map(f => ({ '@type': 'Question', name: stripTags(f.q), acceptedAnswer: { '@type': 'Answer', text: stripTags(f.a) } })),
+      }] : []),
     ],
   };
-  const related = a.related && a.related.length
-    ? `<section class="related"><h2>関連記事・ガイド</h2><ul>${a.related.map(r => `<li><a href="${r.u}">${r.t}</a></li>`).join('')}</ul></section>`
+  const rel = relatedFor(a);
+  const related = rel.length
+    ? `<section class="related"><h2>関連記事・ガイド</h2><ul>${rel.map(r => `<li><a href="${r.u}">${r.t}</a></li>`).join('')}</ul></section>`
     : '';
+  const modLabel = (a.modified && a.modified > a.date) ? `<span class="am-date">${jpDate(a.modified)}更新</span>` : '';
   const html = head({ ...a, ld }, 'article') + `
 <main class="doc">
   <figure class="article-hero"><img src="${a.image}" alt="${a.imageAlt || ''}" width="1200" height="630" /></figure>
   <p class="eyebrow">コラム</p>
   <h1>${a.h1}</h1>
-  <div class="article-meta"><span class="am-date">${a.dateLabel}</span><span class="am-tag">${a.tag}</span></div>
+  <div class="article-meta"><span class="am-date">${a.dateLabel}</span>${modLabel}<span class="am-tag">${a.tag}</span></div>
   <p class="lead">${a.lead}</p>
 ${a.body}
-  <div class="cta-wrap">
+${a.faq && a.faq.length ? faqHtml(a.faq) + '\n' : ''}  <div class="cta-wrap">
     <a class="cta" href="${a.ctaHref || '/'}">${a.ctaLabel || '無料で占ってみる'} <span class="ar">›</span></a>
     <p class="cta-sub">${a.ctaSub || '質問に答えていくだけ。個別占いは無料でご利用いただけます。'}</p>
   </div>
@@ -241,4 +268,48 @@ ${footer()}
 </body>
 </html>`;
   write(path0, html);
+}
+
+// ---- 占術ガイド（/uranai/*）に「関連記事」ブロックを差し込む（公開ログ基準で毎回再生成） ----
+const URANAI_TAG = {
+  '/uranai/tesou/': '手相', '/uranai/suhijutsu/': '数秘術', '/uranai/seiyo-senseijutsu/': '西洋占星術',
+  '/uranai/shichu-suimei/': '四柱推命', '/uranai/seimei-handan/': '姓名判断',
+};
+const RS = '<!-- related-posts:start -->', RE = '<!-- related-posts:end -->';
+function injectBlock(file, block, before) {
+  if (!fs.existsSync(file)) return;
+  let html = fs.readFileSync(file, 'utf8');
+  const i = html.indexOf(RS), j = html.indexOf(RE);
+  if (i >= 0 && j > i) html = html.slice(0, i) + block + html.slice(j + RE.length);
+  else if (html.includes(before)) html = html.replace(before, block + '\n' + before);
+  else return;
+  fs.writeFileSync(file, html, 'utf8');
+  console.log('related block', path.relative(OUT, file));
+}
+const li = (a) => `<li><a href="${a.path}">${a.h1}</a></li>`;
+for (const g of [...URANAI, { t: '占術ガイド', u: '/uranai/' }]) {
+  const tag = URANAI_TAG[g.u];
+  const own = tag ? ITEMS.filter(a => a.tag === tag) : [];
+  let block;
+  if (own.length) {
+    block = `${RS}\n<section class="related" id="related-posts"><h2>${tag}の関連記事</h2><ul>${own.slice(0, 10).map(li).join('')}<li><a href="/blog/">コラム一覧を見る</a></li></ul></section>\n${RE}`;
+  } else {
+    block = `${RS}\n<section class="related" id="related-posts"><h2>新着コラム</h2><ul>${ITEMS.slice(0, 6).map(li).join('')}<li><a href="/blog/">コラム一覧を見る</a></li></ul></section>\n${RE}`;
+  }
+  injectBlock(path.join(OUT, g.u, 'index.html'), block, '</main>');
+}
+
+// ---- トップページ（/）の「新着記事」リストを差し替える ----
+{
+  const file = path.join(OUT, 'index.html');
+  const HS = '<!-- home-latest:start -->', HE = '<!-- home-latest:end -->';
+  let html = fs.readFileSync(file, 'utf8');
+  const i = html.indexOf(HS), j = html.indexOf(HE);
+  if (i >= 0 && j > i) {
+    const list = ITEMS.slice(0, 6).map(a =>
+      `<li><a href="${a.path}"><span class="hg-date">${a.dateLabel}</span><span class="hg-tag">${a.tag}</span><span class="hg-ttl">${a.h1}</span></a></li>`).join('\n');
+    html = html.slice(0, i) + HS + '\n<ul class="hg-posts">\n' + list + '\n</ul>\n' + html.slice(j);
+    fs.writeFileSync(file, html, 'utf8');
+    console.log('home latest updated');
+  }
 }

@@ -675,3 +675,36 @@ body.sv-intro-open{overflow:hidden}
 .synth-circle svg{width:100%;height:100%}
 @keyframes synthspin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.synth-circle{animation:none}}
+
+/* ===== トップの案内（静的HTML：チャットの上にスクロールで現れる読み物） ===== */
+.home-guide{flex:0 0 auto;border:1px solid var(--line);border-radius:4px;background:rgba(16,19,31,.55);
+  padding:22px 22px 18px;margin:4px 0 10px;font-size:14px;line-height:1.95;color:#d7d3c6}
+.home-guide h2{font-family:var(--mincho);font-weight:600;font-size:17px;letter-spacing:.04em;color:var(--gold);
+  margin:22px 0 10px;display:flex;align-items:center;gap:9px}
+.home-guide h2:first-child{margin-top:0}
+.home-guide h2::before{content:"✦";font-size:10px;color:var(--gold-deep)}
+.home-guide p{margin:0 0 8px}
+.home-guide strong{color:var(--ink);font-weight:500}
+.home-guide a{color:var(--gold);text-decoration:none}
+.home-guide a:hover{color:#f3ecdc}
+.home-guide ul{list-style:none;margin:0;padding:0}
+.hg-uranai{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hg-uranai a{display:block;height:100%;border:1px solid var(--line2);border-radius:3px;padding:10px 12px;background:rgba(201,168,106,.03);transition:.2s}
+.hg-uranai a:hover{border-color:rgba(201,168,106,.42);background:rgba(201,168,106,.08)}
+.hg-uranai b{display:block;font-family:var(--mincho);font-weight:600;font-size:15px;color:var(--ink);letter-spacing:.04em}
+.hg-uranai span{display:block;font-size:12.5px;color:var(--muted);line-height:1.7;margin-top:2px}
+.hg-posts li{border-bottom:1px solid var(--line2)}
+.hg-posts a{display:block;padding:9px 2px}
+.hg-posts .hg-date{font-size:11.5px;color:var(--faint);margin-right:10px}
+.hg-posts .hg-tag{font-size:11px;color:var(--gold-deep);border:1px solid var(--line);border-radius:999px;padding:0 8px;margin-right:8px}
+.hg-posts .hg-ttl{display:block;color:var(--ink);font-size:14px;line-height:1.7;margin-top:2px}
+.hg-posts a:hover .hg-ttl{color:var(--gold)}
+.hg-more{text-align:right;margin-top:8px!important;font-size:13px}
+.hg-links{display:flex;flex-wrap:wrap;gap:8px}
+.hg-links a{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 14px;font-size:13px;background:rgba(201,168,106,.05)}
+.hg-down{margin-top:18px!important;text-align:center;font-size:12.5px;color:var(--muted);letter-spacing:.06em}
+.hg-down::after{content:"";display:block;width:1px;height:18px;margin:6px auto 0;background:linear-gradient(var(--gold-deep),transparent)}
+@media (max-width:520px){
+  .home-guide{padding:18px 15px 14px}
+  .hg-uranai{grid-template-columns:1fr}
+}

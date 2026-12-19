@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 520" width="560" height="520" role="img" aria-labelledby="t d">
+<title id="t">手相の主な線の位置（右手・手のひら側の図解）</title>
+<desc id="d">右手の手のひらを正面から見た図。親指と人差し指の間から手首へ弧を描く生命線、同じ起点から手のひらを横切る知能線、小指側から人差し指の方へ伸びる感情線、手首から中指へ縦に伸びる運命線、薬指の下の太陽線、小指の付け根と感情線の間の結婚線を示しています。</desc>
+<rect width="560" height="520" rx="14" fill="#0e1120"/>
+<g fill="none" stroke="#c9a86a" stroke-opacity=".55" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+  <!-- fingers -->
+  <path d="M196 196 L192 64 Q192 44 210 44 Q228 44 228 64 L230 190"/>
+  <path d="M232 188 L236 36 Q236 16 255 16 Q274 16 274 36 L272 190"/>
+  <path d="M274 190 L280 52 Q281 32 299 33 Q317 34 316 54 L308 198"/>
+  <path d="M310 202 L326 102 Q330 84 346 87 Q362 91 358 109 L336 226"/>
+  <!-- palm outline + thumb -->
+  <path d="M196 196 Q184 214 170 236 L120 214 Q98 204 88 220 Q80 236 96 254 L162 330 Q170 380 180 430 L186 486 L330 486 L334 430 Q346 360 342 292 Q340 254 336 226"/>
+</g>
+<g fill="none" stroke="#e3c88d" stroke-width="3" stroke-linecap="round">
+  <!-- 生命線 -->
+  <path d="M190 238 Q252 322 210 470"/>
+  <!-- 知能線 -->
+  <path d="M190 238 Q240 262 318 300"/>
+  <!-- 感情線 -->
+  <path d="M339 262 Q300 244 270 238 Q240 234 220 212"/>
+  <!-- 運命線 -->
+  <path d="M258 466 Q256 360 254 226" stroke-dasharray="1 0"/>
+  <!-- 太陽線 -->
+  <path d="M296 312 Q296 270 294 236" stroke-width="2"/>
+</g>
+<g stroke="#e3c88d" stroke-width="2" stroke-linecap="round">
+  <!-- 結婚線 -->
+  <path d="M338 236 L322 237"/><path d="M339 246 L321 247"/>
+</g>
+<g font-family="'Zen Kaku Gothic New','Hiragino Sans','Noto Sans JP',sans-serif" font-size="17" fill="#ece9e0">
+  <g stroke="#8f93a6" stroke-width="1" fill="none">
+    <path d="M222 380 L86 404"/><path d="M238 262 L128 150"/><path d="M304 247 L420 176"/>
+    <path d="M256 420 L420 448"/><path d="M296 290 L420 300"/><path d="M330 241 L420 226"/>
+  </g>
+  <text x="20" y="412">生命線</text>
+  <text x="66" y="142">知能線</text><text x="40" y="164" font-size="12.5" fill="#8f93a6">（頭脳線）</text>
+  <text x="426" y="182">感情線</text>
+  <text x="426" y="454">運命線</text>
+  <text x="426" y="306">太陽線</text>
+  <text x="426" y="232">結婚線</text>
+</g>
+<text x="280" y="508" text-anchor="middle" font-family="'Zen Kaku Gothic New','Hiragino Sans','Noto Sans JP',sans-serif" font-size="12.5" fill="#8f93a6">右手・手のひら側（線の位置は一般的な目安です）</text>
+</svg>

@@ -149,7 +149,7 @@
         <path d="M24 17.2L25.4 22.6L30.8 24L25.4 25.4L24 30.8L22.6 25.4L17.2 24L22.6 22.6L24 17.2Z" fill="currentColor"/>
       </svg>
     </span>
-    <h1 class="sv-intro-word">SIBYLLA<span>VISION</span></h1>
+    <div class="sv-intro-word">SIBYLLA<span>VISION</span></div>
     <div class="sv-intro-rule" aria-hidden="true"><span></span><i>✦</i><span></span></div>
   </div>
   <button id="sv-intro-skip" class="sv-intro-skip" type="button" aria-label="スキップ">Skip <i aria-hidden="true">›</i></button>
@@ -225,7 +225,53 @@
   <div class="rule" aria-hidden="true"><span></span><i>✦</i><span></span></div>
 </header>
 
-<main class="chat" id="chat" aria-live="polite"></main>
+<main class="chat" id="chat" aria-live="polite">
+<section class="home-guide" aria-labelledby="hg-about">
+  <h2 id="hg-about">Sibylla Vision（シビラビジョン）について</h2>
+  <p>Sibylla Vision は、西洋占星術・四柱推命・タロット・姓名判断・数秘術・手相といった占術に、統計と風水を重ねて読むAI占いチャットです。チャットの質問に答えていくだけで、生まれ持った性質と、<strong>これからの転機・注意したい時期・対策</strong>を読み解きます。</p>
+  <p>西洋占星術・四柱推命・タロット・姓名判断・数秘術の個別占いは<strong>無料</strong>・登録不要。複数の占術と統計を統合する総合鑑定は2,000円、両手の写真から読む手相鑑定は500円、毎月その時点の星回りで更新する継続鑑定は月額980円です。</p>
+
+  <h2 id="hg-uranai">7つの占術</h2>
+  <ul class="hg-uranai">
+    <li><a href="/uranai/seiyo-senseijutsu/"><b>西洋占星術</b><span>出生図とトランジットで、運気の流れと転機の時期を読む</span></a></li>
+    <li><a href="/uranai/shichu-suimei/"><b>四柱推命</b><span>命式・大運・流年から、資質と人生の季節を読む</span></a></li>
+    <li><a href="/uranai/tarot/"><b>タロット</b><span>78枚のカードで、いまの状況と選択の行方を照らす</span></a></li>
+    <li><a href="/uranai/seimei-handan/"><b>姓名判断</b><span>名前の画数から五格と三才を読み、名前が持つ傾向を知る</span></a></li>
+    <li><a href="/uranai/suhijutsu/"><b>数秘術</b><span>生年月日と名前から運命数を出し、核となる性質を読む</span></a></li>
+    <li><a href="/uranai/tesou/"><b>手相</b><span>両手の写真を画像解析し、線・丘・特殊な印から読む</span></a></li>
+    <li><a href="/uranai/fusui/"><b>風水</b><span>八宅の方式で、あなたと方位・空間の相性を読む</span></a></li>
+  </ul>
+  <p class="hg-more"><a href="/uranai/">占術ガイド一覧を見る ›</a></p>
+
+  <h2 id="hg-how">未来予測の仕組みとプライバシー</h2>
+  <p>複数の占術が同じ時期を指し示す「合致窓」を月単位で抽出し、重なりの本数・希少度・統計的な較正を掛け合わせて確度を見積もります。占いの象意を統計で補正することで、過度な断定を避けながら、転機になりやすい時期とその対策を提示します。</p>
+  <p>氏名・職業・生活情報・手相写真などのセンシティブな項目はすべて任意入力で、サーバーには保存しません。計算に使ったあと破棄します。</p>
+
+  <h2 id="hg-latest">新着記事</h2>
+<!-- home-latest:start -->
+<ul class="hg-posts">
+<li><a href="/blog/seimei-soukaku/"><span class="hg-date">2026年12月19日</span><span class="hg-tag">姓名判断</span><span class="hg-ttl">姓名判断の総格とは｜人生全体と晩年の運を読む</span></a></li>
+<li><a href="/blog/suhi-aisho/"><span class="hg-date">2026年12月19日</span><span class="hg-tag">数秘術</span><span class="hg-ttl">数秘術でみる相性｜運命数の組み合わせの考え方</span></a></li>
+<li><a href="/blog/astro-house/"><span class="hg-date">2026年12月18日</span><span class="hg-tag">西洋占星術</span><span class="hg-ttl">西洋占星術のハウスとは｜人生の「舞台」を表す12室</span></a></li>
+<li><a href="/blog/tesou-masukake/"><span class="hg-date">2026年12月18日</span><span class="hg-tag">手相</span><span class="hg-ttl">手相のマスカケ線とは｜一本に通る珍しい相</span></a></li>
+<li><a href="/blog/seimei-jinkaku/"><span class="hg-date">2026年12月17日</span><span class="hg-tag">姓名判断</span><span class="hg-ttl">姓名判断の人格とは｜性格の中心を表す最重要の格</span></a></li>
+<li><a href="/blog/shichu-juniunsei/"><span class="hg-date">2026年12月17日</span><span class="hg-tag">四柱推命</span><span class="hg-ttl">四柱推命の十二運星とは｜エネルギーの強弱を読む</span></a></li>
+</ul>
+<!-- home-latest:end -->
+  <p class="hg-more"><a href="/blog/">コラム一覧を見る ›</a></p>
+
+  <h2 id="hg-info">はじめての方へ</h2>
+  <ul class="hg-links">
+    <li><a href="/about/">Sibylla Visionとは</a></li>
+    <li><a href="/guide/">使い方</a></li>
+    <li><a href="/pricing/">料金</a></li>
+    <li><a href="/faq/">よくある質問</a></li>
+    <li><a href="/blog/">コラム</a></li>
+    <li><a href="/uranai/">占術ガイド</a></li>
+  </ul>
+  <p class="hg-down">鑑定は、この下のチャットからはじめられます</p>
+</section>
+</main>
 
 <form class="composer" id="composer" autocomplete="off">
   <div class="quick" id="quick"></div>
@@ -238,50 +284,7 @@
   <p class="foot">鑑定は自己理解のための参考です。大切な判断はご自身で。</p>
 </form>
 
-<!-- クローラー・生成AI向けの説明コンテンツ（JavaScript無効時のフォールバックを兼ねる。通常の利用画面には表示されません） -->
-<noscript>
-<section id="about" style="max-width:720px;margin:0 auto;padding:24px;line-height:1.9;">
-  <h2>Sibylla Vision（シビラビジョン）とは</h2>
-  <p>Sibylla Vision は、西洋占星術・四柱推命・タロット・姓名判断・数秘術・手相といった占術に、統計と風水を重ねて鑑定するAI占いチャットです。生まれ持った性質を読み解くだけでなく、<strong>これからの転機・リスク・対策を時期つき</strong>で提示することに重きを置いています。質問に答えていくだけで鑑定が進みます。</p>
-
-  <h2>使える占術</h2>
-  <ul>
-    <li><strong>西洋占星術</strong> — 出生図（惑星・ASC/MC・ハウス・アスペクト）とトランジットから運気の流れを読みます。</li>
-    <li><strong>四柱推命</strong> — 命式・十神・五行・大運・流年・流月で人生の時期を分析します。</li>
-    <li><strong>タロット</strong> — 78枚・正逆・3種のスプレッドに対応します。</li>
-    <li><strong>姓名判断</strong> — 五格・81数・三才から名前の influence を読み解きます。</li>
-    <li><strong>数秘術</strong> — 生年月日と名前から運命数・性質を導きます。</li>
-    <li><strong>手相</strong> — 両手の写真を画像解析し、線・丘・特殊紋を構造化して鑑定します（写真は保存しません）。</li>
-    <li><strong>風水</strong> — 八宅によって方位との相性を見ます。</li>
-  </ul>
-
-  <h2>未来予測の仕組み</h2>
-  <p>複数の占術が同じ時期を指し示す「合致窓」を月単位で抽出し、重なりの本数・希少度・統計的較正を掛け合わせて確度を見積もります。占いの象意を統計で補正することで、過度な断定を避けながら、転機になりやすい時期とその対策を提示します。</p>
-
-  <h2>料金</h2>
-  <ul>
-    <li>個別占い（西洋占星術・四柱推命・タロット・姓名判断・数秘術）— <strong>無料</strong></li>
-    <li>総合鑑定（複数占術＋統計を統合）— <strong>2,000円</strong></li>
-    <li>手相鑑定 — <strong>500円</strong></li>
-    <li>継続鑑定（毎月その時点の星回りで更新）— <strong>月額980円</strong></li>
-  </ul>
-
-  <h2>プライバシー</h2>
-  <p>氏名・職業・年収・生活情報・手相写真などのセンシティブな項目はすべて任意入力で、サーバーには保存しません。計算後に破棄します。保存するのは鑑定サマリ・匿名の評価・注文情報などに限られます。</p>
-
-  <h2>占術ガイド・サービス案内</h2>
-  <ul>
-    <li><a href="/about/">Sibylla Visionとは</a> — サービスの考え方と特徴</li>
-    <li><a href="/guide/">使い方</a> — チャットで占う3ステップ</li>
-    <li><a href="/pricing/">料金</a> — 個別占いは無料、総合鑑定の料金</li>
-    <li><a href="/faq/">よくある質問</a></li>
-    <li><a href="/blog/">コラム</a> — 占いの読み方・活用のヒント</li>
-    <li><a href="/uranai/">占術ガイド</a> — <a href="/uranai/seiyo-senseijutsu/">西洋占星術</a>／<a href="/uranai/shichu-suimei/">四柱推命</a>／<a href="/uranai/tarot/">タロット</a>／<a href="/uranai/seimei-handan/">姓名判断</a>／<a href="/uranai/suhijutsu/">数秘術</a>／<a href="/uranai/tesou/">手相</a>／<a href="/uranai/fusui/">風水</a></li>
-  </ul>
-
-  <p>ご利用には JavaScript を有効にしてください。鑑定は自己理解のための参考です。大切な判断はご自身で行ってください。</p>
-</section>
-</noscript>
+<noscript><p style="max-width:720px;margin:0 auto;padding:16px 24px;color:#8f93a6;font-size:14px;position:relative;z-index:3">チャットでの鑑定には JavaScript を有効にしてください。鑑定は自己理解のための参考です。大切な判断はご自身で行ってください。</p></noscript>
 
 <script src="/tarot-art.js"></script>
 <script src="/app.js"></script>

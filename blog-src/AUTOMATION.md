@@ -9,6 +9,8 @@
 - **毎日の自動公開** `.github/workflows/auto-publish.yml`（cron `0 0 * * *` = JST 09:00）が:
   1. `node blog-src/publish.cjs` … 在庫から **最大2本/日** を公開ログへ登録（`MAX_PER_DAY=2`）
   2. `node blog-src/build.cjs` + `node blog-src/sitemap.cjs` … 公開ログ基準で再生成
+     - build.cjs は記事ページ・一覧に加えて、トップ（`public/index.html` の `home-latest` マーカー間＝新着記事6本）と各占術ガイド（`public/uranai/*/index.html` の `related-posts` マーカー間＝同じ占術の関連記事）も公開ログ基準で差し替える。
+     - 記事オブジェクトの任意キー：`modified`（YYYY-MM-DD、dateModified と「更新」表示）、`faq`（[{q,a}]、本文末のFAQとFAQPage構造化データ）。`related` の未公開記事リンクは自動で出さない。
   3. 公開があれば `wrangler pages deploy public --branch=main`（本番）→ 状態を **bot commit** → IndexNow通知
 - **push即デプロイ** `.github/workflows/deploy.yml` は従来どおり（コード/デザイン反映）。
 
