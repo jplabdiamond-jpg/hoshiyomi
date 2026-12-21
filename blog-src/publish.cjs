@@ -5,7 +5,9 @@
 const fs = require('fs');
 const path = require('path');
 
-const MAX_PER_DAY = 2;
+// 2026-12-21: 1日2本 → 週3本（月・水・金 JST に1本ずつ）へ減らし、1本ずつの質を上げる
+const MAX_PER_DAY = 1;
+const PUBLISH_WEEKDAYS = [1, 3, 5]; // 0=日 … 6=土（cronは09:00 JST=00:00 UTCなのでUTCの曜日で判定）
 const ALL = require('./posts.cjs');
 const PF = path.join(__dirname, 'published.json');
 const SF = path.join(__dirname, 'publish-state.json');
@@ -19,6 +21,8 @@ let st = fs.existsSync(SF) ? JSON.parse(fs.readFileSync(SF, 'utf8')) : { day: ''
 if (st.day !== today) st = { day: today, count: 0 };
 
 let quota = Math.max(0, MAX_PER_DAY - st.count);
+const isPublishDay = PUBLISH_WEEKDAYS.includes(new Date().getUTCDay());
+if (!isPublishDay && !FORCE) quota = 0;
 if (FORCE && quota < 1) quota = 1; // 手動テスト用に最低1本
 
 // 在庫＝posts.cjs にあるが published.json に無い記事（ファイルの並び順＝公開順）

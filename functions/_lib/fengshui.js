@@ -35,7 +35,8 @@ function reduceDigit(n) {
  * @param {string} gender 'male' | 'female'
  */
 export function computeFengShui(year, gender) {
-  const s = reduceDigit(String(year).split('').reduce((a, d) => a + +d, 0));
+  // 本命卦は西暦の下二桁を足して1桁にした数から出す（4桁すべてを足すのは誤り）
+  const s = reduceDigit(String(year % 100).split('').reduce((a, d) => a + +d, 0));
   let kua;
   if (gender === 'male') kua = year < 2000 ? 10 - s : 9 - s;
   else kua = year < 2000 ? s + 5 : s + 6;

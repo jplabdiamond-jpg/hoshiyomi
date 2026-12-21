@@ -1,6 +1,6 @@
 name: auto-publish-blog
 
-# 毎日 cron で在庫（posts.cjs 内の未公開記事）から最大2本を本番公開する。
+# 毎日 cron が動き、月・水・金（JST）だけ在庫（posts.cjs 内の未公開記事）から1本を本番公開する。
 # これは GitHub Actions 自身（bot）が実行する定期処理。Claude は記事を書いて push するだけ。
 # 公開があった時だけ wrangler で本番(main)へデプロイし、状態を bot commit する。
 
