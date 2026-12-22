@@ -77,7 +77,7 @@ ${p.keywords ? `<meta name="keywords" content="${p.keywords}" />\n` : ''}<meta p
 <meta property="og:url" content="${url}" />
 <meta property="og:title" content="${p.title}｜Sibylla Vision" />
 <meta property="og:description" content="${p.desc}" />
-<meta property="og:image" content="${ORIGIN}/og-image.png" />
+<meta property="og:image" content="${ORIGIN}${p.ogImage || '/og-image.png'}" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -117,7 +117,7 @@ function write(relPath, html) {
 }
 
 // ---- 記事定義 ----
-const ALLPOSTS = require('./posts.cjs');
+const ALLPOSTS = [...require('./posts.cjs'), ...require('./world-posts.cjs')]; // 通常コラム＋長編シリーズ「世界の占い・魔術」
 // 公開ログ：published.json に載っている記事だけを本番に出す（= 自動公開の在庫管理）。
 // 日付はログの値を正とする（posts.cjs 側の date は無視）。
 const PUBLISHED = JSON.parse(fs.readFileSync(path.join(__dirname, 'published.json'), 'utf8'));
@@ -191,7 +191,7 @@ for (const a of ITEMS) {
         datePublished: a.date, dateModified: (a.modified && a.modified > a.date) ? a.modified : a.date, inLanguage: 'ja',
         author: { '@type': 'Organization', name: 'Sibylla Vision' },
         publisher: { '@type': 'Organization', name: 'Sibylla Vision', logo: { '@type': 'ImageObject', url: ORIGIN + '/og-image.png' } },
-        image: ORIGIN + '/og-image.png', mainEntityOfPage: url,
+        image: ORIGIN + (a.ogImage || '/og-image.png'), mainEntityOfPage: url,
         isPartOf: { '@id': ORIGIN + '/#website' }
       },
       breadcrumbLd(a.crumbs),
@@ -208,8 +208,8 @@ for (const a of ITEMS) {
   const modLabel = (a.modified && a.modified > a.date) ? `<span class="am-date">${jpDate(a.modified)}更新</span>` : '';
   const html = head({ ...a, ld }, 'article') + `
 <main class="doc">
-  <figure class="article-hero"><img src="${a.image}" alt="${a.imageAlt || ''}" width="1200" height="630" /></figure>
-  <p class="eyebrow">コラム</p>
+  <figure class="article-hero"><img src="${a.image}" alt="${a.imageAlt || ''}" width="1200" height="630" />${a.aiImage ? '<figcaption class="hero-cap">イメージ画像（AI生成）</figcaption>' : ''}</figure>
+  <p class="eyebrow">${a.series === 'world' ? 'コラム｜世界の占い・魔術' : 'コラム'}</p>
   <h1>${a.h1}</h1>
   <div class="article-meta"><span class="am-date">${a.dateLabel}</span>${modLabel}<span class="am-tag">${a.tag}</span></div>
   <p class="lead">${a.lead}</p>

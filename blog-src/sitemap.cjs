@@ -8,7 +8,7 @@ const path = require('path');
 const ORIGIN = 'https://sibylla-vision.com';
 const SITEMAP = path.join(__dirname, '..', 'public', 'sitemap.xml');
 // 公開ログに載っている記事だけを sitemap に含める（build.cjs と同じ基準）。
-const ALLPOSTS = require('./posts.cjs');
+const ALLPOSTS = [...require('./posts.cjs'), ...require('./world-posts.cjs')];
 const PUBLISHED = JSON.parse(fs.readFileSync(path.join(__dirname, 'published.json'), 'utf8'));
 const POSTS = ALLPOSTS.filter(p => PUBLISHED[p.path]);
 

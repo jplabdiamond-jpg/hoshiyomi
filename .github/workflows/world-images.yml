@@ -6,7 +6,7 @@ name: world-column-images
 on:
   push:
     branches: ['claude/world-*']
-    paths: ['blog-src/world-posts.cjs', 'blog-src/gen-images.cjs', '.github/workflows/world-images.yml']
+    paths: ['blog-src/world-posts.cjs', 'blog-src/world/**', 'blog-src/gen-images.cjs', '.github/workflows/world-images.yml']
   workflow_dispatch:
 
 permissions:

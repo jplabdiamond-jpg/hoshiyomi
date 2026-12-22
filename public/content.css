@@ -170,3 +170,5 @@ h3{font-family:var(--mincho);font-weight:600;font-size:16.5px;letter-spacing:.03
 .doc figure.palm-fig{margin:18px auto 14px;max-width:560px}
 .doc figure.palm-fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px}
 .doc figure.palm-fig figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:8px;line-height:1.7}
+.article-hero{position:relative}
+.article-hero .hero-cap{position:absolute;right:10px;bottom:8px;line-height:1.4;font-size:11px;letter-spacing:.04em;color:rgba(239,231,212,.78);background:rgba(11,13,23,.55);padding:2px 8px;border-radius:4px}
