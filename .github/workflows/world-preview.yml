@@ -1,0 +1,21 @@
+name: world-column-preview
+# 確認用（このブランチだけ）。6本を公開した状態を作って Cloudflare Pages のプレビュー（本番ではない）に出す。
+on:
+  push:
+    branches: ['claude/world-preview']
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: |
+          for i in 1 2 3 4 5 6; do PUBLISH_MODE=force-world node blog-src/publish-world.cjs; done
+          node blog-src/build.cjs && node blog-src/sitemap.cjs
+          npm ci || npm install
+      - env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 7969ecaa0a1b9bacae1861547c2ec3fe
+        run: npx wrangler@3 pages deploy public --project-name=hoshiyomi --branch=world-preview --commit-dirty=true
